@@ -91,7 +91,7 @@ export const appQueries = {
 		initDb();
 		return db.delete(apps).where(eq(apps.id, id)).run();
 	},
-	updateStatus: (id: number, status: 'running' | 'stopped' | 'error') => {
+	updateStatus: (id: number, status: 'running' | 'stopped' | 'error' | 'inactive') => {
 		initDb();
 		return db.update(apps).set({ status, updatedAt: new Date() }).where(eq(apps.id, id)).run();
 	}

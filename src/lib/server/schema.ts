@@ -6,7 +6,7 @@ export const apps = sqliteTable('apps', {
 	description: text('description').notNull(),
 	icon: text('icon').notNull(),
 	url: text('url').notNull(),
-	status: text('status', { enum: ['running', 'stopped', 'error'] }).notNull(),
+	status: text('status', { enum: ['running', 'stopped', 'error', 'inactive'] }).notNull(),
 	createdAt: integer('created_at', { mode: 'timestamp' })
 		.notNull()
 		.$defaultFn(() => new Date()),

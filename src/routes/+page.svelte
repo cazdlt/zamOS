@@ -19,6 +19,9 @@
 
 	let { data }: Props = $props();
 	let apps = $derived(data.apps);
+	let activeApps = $derived(apps.filter((app) => app.status !== 'inactive'));
+	let inactiveApps = $derived(apps.filter((app) => app.status === 'inactive'));
+	let showInactive = $state(false);
 
 	let currentTime = $state(new Date());
 	let isModalOpen = $state(false);
@@ -49,10 +52,10 @@
 	});
 
 	async function checkAllAppStatuses() {
-		if (apps.length === 0) return;
+		if (activeApps.length === 0) return;
 
 		const newStatuses: Record<string, AppStatus> = { ...appStatuses };
-		apps.forEach((app) => {
+		activeApps.forEach((app) => {
 			newStatuses[app.url] = {
 				url: app.url,
 				status: 'checking',
@@ -62,7 +65,7 @@
 		appStatuses = newStatuses;
 
 		try {
-			const urls = apps.map((app) => app.url);
+			const urls = activeApps.map((app) => app.url);
 			const response = await fetch('/api/apps/status/batch', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
@@ -80,7 +83,7 @@
 		} catch (error) {
 			console.error('Failed to check app statuses:', error);
 			const newStatuses: Record<string, AppStatus> = { ...appStatuses };
-			apps.forEach((app) => {
+			activeApps.forEach((app) => {
 				newStatuses[app.url] = {
 					url: app.url,
 					status: 'offline',
@@ -94,7 +97,7 @@
 	let mounted = $state(false);
 
 	$effect(() => {
-		if (!mounted && apps.length > 0) {
+		if (!mounted && activeApps.length > 0) {
 			mounted = true;
 			checkAllAppStatuses();
 		}
@@ -273,19 +276,19 @@
 						<h2
 							class="font-system text-nes-yellow uppercase tracking-widest text-[10px] md:text-sm"
 						>
-							Applications ({apps.length})
+							Applications ({activeApps.length})
 						</h2>
 						<div class="h-px flex-1 bg-mac-platinum-dark"></div>
 					</div>
 
 					<!-- Apps Grid -->
 					<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
-						{#each apps as app (app.id)}
+						{#each activeApps as app (app.id)}
 							<AppCard {app} {appStatuses} onEdit={openEditModal} onDelete={handleDelete} />
 						{/each}
 					</div>
 
-					{#if apps.length === 0}
+					{#if activeApps.length === 0}
 						<div class="card-mac p-6 md:p-8 text-center">
 							<p class="font-system text-mac-muted uppercase text-xs md:text-sm">
 								No Applications Found
@@ -293,6 +296,29 @@
 							<p class="font-terminal text-mac-tertiary mt-2 text-sm md:text-base">
 								Click "ADD APP" to get started
 							</p>
+						</div>
+					{/if}
+
+					{#if inactiveApps.length > 0}
+						<div class="mt-6">
+							<div class="flex items-center justify-center mb-4">
+								<button
+									type="button"
+									onclick={() => (showInactive = !showInactive)}
+									class="btn-mac text-[10px] md:text-xs py-1.5 px-3 text-mac-secondary"
+								>
+									{showInactive ? '[-]' : '[+]'} INACTIVE ({inactiveApps.length})
+								</button>
+							</div>
+							{#if showInactive}
+								<div
+									class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4"
+								>
+									{#each inactiveApps as app (app.id)}
+										<AppCard {app} {appStatuses} onEdit={openEditModal} onDelete={handleDelete} />
+									{/each}
+								</div>
+							{/if}
 						</div>
 					{/if}
 				</section>

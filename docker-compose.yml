@@ -16,7 +16,6 @@ services:
       - /sys:/sys:ro
       - /:/host:ro
       - /mnt:/mnt:ro,rslave
-    privileged: true
     restart: unless-stopped
     networks:
       - zamos-network

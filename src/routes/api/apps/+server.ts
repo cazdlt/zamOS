@@ -17,7 +17,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		}
 
 		// Validate status
-		if (!['running', 'stopped', 'error'].includes(data.status)) {
+		if (!['running', 'stopped', 'error', 'inactive'].includes(data.status)) {
 			return json({ error: 'Invalid status' }, { status: 400 });
 		}
 
@@ -51,7 +51,7 @@ export const PUT: RequestHandler = async ({ request }) => {
 		if (data.description) updateData.description = data.description;
 		if (data.icon) updateData.icon = data.icon;
 		if (data.url) updateData.url = data.url;
-		if (data.status && ['running', 'stopped', 'error'].includes(data.status)) {
+		if (data.status && ['running', 'stopped', 'error', 'inactive'].includes(data.status)) {
 			updateData.status = data.status;
 		}
 

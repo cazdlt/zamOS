@@ -5,7 +5,7 @@
 		description: string;
 		icon: string;
 		url: string;
-		status: 'running' | 'stopped' | 'error';
+		status: 'running' | 'stopped' | 'error' | 'inactive';
 	}
 
 	interface AppStatus {
@@ -24,6 +24,7 @@
 	let { app, appStatuses, onEdit, onDelete }: Props = $props();
 
 	let currentStatus = $derived.by(() => {
+		if (app.status === 'inactive') return 'inactive';
 		return appStatuses[app.url]?.status ?? 'checking';
 	});
 	let responseTime = $derived.by(() => {
@@ -42,6 +43,8 @@
 				return 'var(--nes-red)';
 			case 'checking':
 				return 'var(--nes-yellow)';
+			case 'inactive':
+				return 'var(--text-muted)';
 			default:
 				return 'var(--text-muted)';
 		}
@@ -55,6 +58,8 @@
 				return 'OFFLINE';
 			case 'checking':
 				return 'CHECK...';
+			case 'inactive':
+				return 'INACTIVE';
 			default:
 				return '???';
 		}
@@ -77,6 +82,7 @@
 
 <div
 	class="card-mac group relative overflow-hidden cursor-pointer hover:bg-mac-medium transition-all duration-150"
+	class:opacity-60={app.status === 'inactive'}
 >
 	<!-- Inner Inset Area for Content -->
 	<div class="card-mac-inset m-1 sm:m-2 p-3 sm:p-4 min-h-[140px] sm:min-h-[180px] flex flex-col">

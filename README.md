@@ -67,6 +67,18 @@ npm run preview
 
 The dashboard will be available at `http://localhost:5173`
 
+### Docker Deployment & Updates
+
+Run and update the Docker Compose deployment on a server:
+
+```bash
+./scripts/run.sh --check   # preview pending commits, dirty tree, and migration/Docker changes
+./scripts/run.sh           # confirm, git pull --ff-only, rebuild, verify health, prune images
+./scripts/run.sh --yes     # non-interactive update (add --no-cache for a clean rebuild)
+```
+
+Applications can be marked **Inactive** from the Edit modal (or `PUT /api/apps` with `status: "inactive"`). Inactive apps are excluded from periodic health checks and collapsed under the `INACTIVE` toggle on the dashboard.
+
 ## Tech Stack
 
 - **Framework**: [SvelteKit 2.0](https://kit.svelte.dev/)

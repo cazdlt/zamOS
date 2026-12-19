@@ -5,7 +5,7 @@
 		description: string;
 		icon: string;
 		url: string;
-		status: 'running' | 'stopped' | 'error';
+		status: 'running' | 'stopped' | 'error' | 'inactive';
 	}
 
 	interface Props {
@@ -21,7 +21,8 @@
 		name: '',
 		description: '',
 		icon: '',
-		url: ''
+		url: '',
+		status: 'running' as App['status']
 	});
 
 	let errors = $state<Record<string, string>>({});
@@ -36,14 +37,16 @@
 				name: app.name,
 				description: app.description,
 				icon: app.icon,
-				url: app.url
+				url: app.url,
+				status: app.status
 			};
 		} else if (isOpen && !app) {
 			formData = {
 				name: '',
 				description: '',
 				icon: '',
-				url: ''
+				url: '',
+				status: 'running'
 			};
 		}
 		errors = {};
@@ -87,7 +90,7 @@
 			description: formData.description.trim(),
 			icon: formData.icon.trim(),
 			url: formData.url.trim(),
-			status: 'running'
+			status: formData.status
 		};
 
 		onSave(appData);
@@ -212,6 +215,17 @@
 								{errors.url}
 							</p>
 						{/if}
+					</div>
+
+					<!-- Status -->
+					<div>
+						<label for="status" class="font-system text-xs text-nes-cyan mb-2 block uppercase">
+							Status
+						</label>
+						<select id="status" bind:value={formData.status} class="input-mac w-full">
+							<option value="running">ACTIVE</option>
+							<option value="inactive">INACTIVE</option>
+						</select>
 					</div>
 
 					<!-- Actions -->
