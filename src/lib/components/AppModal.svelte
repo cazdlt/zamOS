@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { getIconImageSrc } from '$lib/utils/icon';
+
 	interface App {
 		id?: number;
 		name: string;
@@ -27,8 +29,33 @@
 
 	let errors = $state<Record<string, string>>({});
 
-	function isIconUrl(icon: string): boolean {
-		return icon.startsWith('http://') || icon.startsWith('https://') || icon.startsWith('/');
+	let iconImageSrc = $derived(getIconImageSrc(formData.icon));
+	let fileInput = $state<HTMLInputElement | null>(null);
+
+	const MAX_ICON_FILE_BYTES = 256 * 1024;
+
+	function handleIconFileChange(e: Event) {
+		const input = e.currentTarget as HTMLInputElement;
+		const file = input.files?.[0];
+		if (!file) return;
+
+		if (file.size > MAX_ICON_FILE_BYTES) {
+			errors = { ...errors, icon: 'MAX 256KB!' };
+			input.value = '';
+			return;
+		}
+
+		const reader = new FileReader();
+		reader.onload = () => {
+			if (typeof reader.result === 'string') {
+				formData.icon = reader.result;
+				const nextErrors = { ...errors };
+				delete nextErrors.icon;
+				errors = nextErrors;
+			}
+		};
+		reader.readAsDataURL(file);
+		input.value = '';
 	}
 
 	$effect(() => {
@@ -170,15 +197,32 @@
 					<!-- Icon -->
 					<div>
 						<label for="icon" class="font-system text-xs text-nes-cyan mb-2 block uppercase">
-							Icon (Emoji or URL)
+							Icon (Emoji, URL, SVG or Base64)
 						</label>
-						<input
-							type="text"
-							id="icon"
-							bind:value={formData.icon}
-							class="input-mac w-full"
-							placeholder="🎬 OR HTTPS://..."
-						/>
+						<div class="flex gap-2">
+							<input
+								type="text"
+								id="icon"
+								bind:value={formData.icon}
+								class="input-mac w-full min-w-0"
+								placeholder="🎬, HTTPS://..., <SVG>, DATA:IMAGE/..."
+							/>
+							<input
+								bind:this={fileInput}
+								type="file"
+								accept="image/*,.svg"
+								onchange={handleIconFileChange}
+								class="hidden"
+							/>
+							<button
+								type="button"
+								onclick={() => fileInput?.click()}
+								class="btn-mac shrink-0 px-3 text-[10px]"
+								title="Upload image or SVG"
+							>
+								FILE
+							</button>
+						</div>
 						{#if errors.icon}
 							<p class="text-nes-red font-system text-xs mt-1 uppercase">
 								{errors.icon}
@@ -189,8 +233,8 @@
 						{#if formData.icon}
 							<div class="mt-2 flex items-center gap-2 p-2 card-mac-inset">
 								<span class="font-system text-[10px] text-mac-secondary">PREVIEW:</span>
-								{#if isIconUrl(formData.icon)}
-									<img src={formData.icon} alt="Preview" class="w-8 h-8 object-contain" />
+								{#if iconImageSrc}
+									<img src={iconImageSrc} alt="Preview" class="w-8 h-8 object-contain" />
 								{:else}
 									<span class="text-2xl">{formData.icon}</span>
 								{/if}

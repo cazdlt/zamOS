@@ -207,7 +207,7 @@
 			>
 				<!-- CPU Card -->
 				<div
-					class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between h-[152px] sm:h-[158px]"
+					class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between gap-2 min-h-[152px] sm:min-h-[158px]"
 				>
 					<!-- Header -->
 					<div class="flex items-center justify-between">
@@ -297,19 +297,19 @@
 
 					<!-- Telemetry Footer -->
 					<div
-						class="font-terminal text-xs text-mac-secondary flex items-center justify-between border-t border-mac-platinum-dark pt-1"
+						class="font-terminal text-xs text-mac-secondary flex flex-wrap items-center justify-between gap-x-1.5 gap-y-0.5 border-t border-mac-platinum-dark pt-1"
 					>
-						<span>AVG {cpuAvg}%</span>
+						<span class="whitespace-nowrap">AVG {cpuAvg}%</span>
 						<span class="text-mac-platinum-light">·</span>
-						<span>PEAK {cpuMax}%</span>
+						<span class="whitespace-nowrap">PEAK {cpuMax}%</span>
 						<span class="text-mac-platinum-light">·</span>
-						<span class="text-mac-muted">60s WINDOW</span>
+						<span class="text-mac-muted whitespace-nowrap">60s WINDOW</span>
 					</div>
 				</div>
 
 				<!-- RAM Card -->
 				<div
-					class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between h-[152px] sm:h-[158px]"
+					class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between gap-2 min-h-[152px] sm:min-h-[158px]"
 				>
 					<!-- Header -->
 					<div class="flex items-center justify-between">
@@ -399,13 +399,15 @@
 
 					<!-- Telemetry Footer -->
 					<div
-						class="font-terminal text-xs text-mac-secondary flex items-center justify-between border-t border-mac-platinum-dark pt-1"
+						class="font-terminal text-xs text-mac-secondary flex flex-wrap items-center justify-between gap-x-1.5 gap-y-0.5 border-t border-mac-platinum-dark pt-1"
 					>
-						<span>USED {formatValue(ramVal.used)}{ramVal.unit}</span>
+						<span class="whitespace-nowrap">USED {formatValue(ramVal.used)}{ramVal.unit}</span>
 						<span class="text-mac-platinum-light">·</span>
-						<span>FREE {formatValue(ramFree)}{ramVal.unit}</span>
+						<span class="whitespace-nowrap">FREE {formatValue(ramFree)}{ramVal.unit}</span>
 						<span class="text-mac-platinum-light">·</span>
-						<span class="text-mac-muted">{formatValue(ramVal.total)}{ramVal.unit}</span>
+						<span class="text-mac-muted whitespace-nowrap"
+							>{formatValue(ramVal.total)}{ramVal.unit}</span
+						>
 					</div>
 				</div>
 
@@ -414,7 +416,7 @@
 					{@const free = Math.max(0, parseFloat((disk.total - disk.used).toFixed(1)))}
 					{@const statusColor = getStatusColor(disk.usePercent)}
 					<div
-						class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between h-[152px] sm:h-[158px]"
+						class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between gap-2 min-h-[152px] sm:min-h-[158px]"
 					>
 						<!-- Header -->
 						<div class="flex items-center justify-between gap-1 min-w-0">
@@ -446,10 +448,12 @@
 						>
 							<!-- Mount & Status Line -->
 							<div
-								class="flex items-center justify-between text-[11px] font-terminal text-mac-muted"
+								class="flex items-center justify-between gap-2 text-[11px] font-terminal text-mac-muted"
 							>
-								<span class="text-mac-primary font-mono truncate max-w-[130px]">{disk.mount}</span>
-								<span>{disk.usePercent < 85 ? 'NORMAL' : 'CAPACITY WARN'}</span>
+								<span class="text-mac-primary font-mono truncate min-w-0" title={disk.mount}
+									>{disk.mount}</span
+								>
+								<span class="shrink-0">{disk.usePercent < 85 ? 'NORMAL' : 'CAPACITY WARN'}</span>
 							</div>
 
 							<!-- Segmented CRT Bar -->
@@ -481,13 +485,15 @@
 
 						<!-- Telemetry Footer -->
 						<div
-							class="font-terminal text-xs text-mac-secondary flex items-center justify-between border-t border-mac-platinum-dark pt-1"
+							class="font-terminal text-xs text-mac-secondary flex flex-wrap items-center justify-between gap-x-1.5 gap-y-0.5 border-t border-mac-platinum-dark pt-1"
 						>
-							<span>USED {formatValue(disk.used)}{disk.unit}</span>
+							<span class="whitespace-nowrap">USED {formatValue(disk.used)}{disk.unit}</span>
 							<span class="text-mac-platinum-light">·</span>
-							<span>FREE {formatValue(free)}{disk.unit}</span>
+							<span class="whitespace-nowrap">FREE {formatValue(free)}{disk.unit}</span>
 							<span class="text-mac-platinum-light">·</span>
-							<span class="text-mac-muted">{formatValue(disk.total)}{disk.unit}</span>
+							<span class="text-mac-muted whitespace-nowrap"
+								>{formatValue(disk.total)}{disk.unit}</span
+							>
 						</div>
 					</div>
 				{/each}
@@ -497,7 +503,7 @@
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
 				<!-- CPU Card -->
 				<div
-					class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between h-[152px] sm:h-[158px]"
+					class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between gap-2 min-h-[152px] sm:min-h-[158px]"
 				>
 					<div class="flex items-center justify-between">
 						<div class="flex items-center gap-1.5 sm:gap-2">
@@ -583,19 +589,19 @@
 					</div>
 
 					<div
-						class="font-terminal text-xs text-mac-secondary flex items-center justify-between border-t border-mac-platinum-dark pt-1"
+						class="font-terminal text-xs text-mac-secondary flex flex-wrap items-center justify-between gap-x-1.5 gap-y-0.5 border-t border-mac-platinum-dark pt-1"
 					>
-						<span>AVG {cpuAvg}%</span>
+						<span class="whitespace-nowrap">AVG {cpuAvg}%</span>
 						<span class="text-mac-platinum-light">·</span>
-						<span>PEAK {cpuMax}%</span>
+						<span class="whitespace-nowrap">PEAK {cpuMax}%</span>
 						<span class="text-mac-platinum-light">·</span>
-						<span class="text-mac-muted">60s WINDOW</span>
+						<span class="text-mac-muted whitespace-nowrap">60s WINDOW</span>
 					</div>
 				</div>
 
 				<!-- RAM Card -->
 				<div
-					class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between h-[152px] sm:h-[158px]"
+					class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between gap-2 min-h-[152px] sm:min-h-[158px]"
 				>
 					<div class="flex items-center justify-between">
 						<div class="flex items-center gap-1.5 sm:gap-2">
@@ -681,13 +687,15 @@
 					</div>
 
 					<div
-						class="font-terminal text-xs text-mac-secondary flex items-center justify-between border-t border-mac-platinum-dark pt-1"
+						class="font-terminal text-xs text-mac-secondary flex flex-wrap items-center justify-between gap-x-1.5 gap-y-0.5 border-t border-mac-platinum-dark pt-1"
 					>
-						<span>USED {formatValue(ramVal.used)}{ramVal.unit}</span>
+						<span class="whitespace-nowrap">USED {formatValue(ramVal.used)}{ramVal.unit}</span>
 						<span class="text-mac-platinum-light">·</span>
-						<span>FREE {formatValue(ramFree)}{ramVal.unit}</span>
+						<span class="whitespace-nowrap">FREE {formatValue(ramFree)}{ramVal.unit}</span>
 						<span class="text-mac-platinum-light">·</span>
-						<span class="text-mac-muted">{formatValue(ramVal.total)}{ramVal.unit}</span>
+						<span class="text-mac-muted whitespace-nowrap"
+							>{formatValue(ramVal.total)}{ramVal.unit}</span
+						>
 					</div>
 				</div>
 			</div>
@@ -701,12 +709,16 @@
 					</span>
 				</div>
 
-				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+				<div
+					class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 {disks.length >= 4
+						? 'xl:grid-cols-4'
+						: ''} gap-3"
+				>
 					{#each disks as disk, idx (disk.mount + idx)}
 						{@const free = Math.max(0, parseFloat((disk.total - disk.used).toFixed(1)))}
 						{@const statusColor = getStatusColor(disk.usePercent)}
 						<div
-							class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between h-[152px] sm:h-[158px]"
+							class="card-mac-inset p-3 sm:p-3.5 flex flex-col justify-between gap-2 min-h-[152px] sm:min-h-[158px]"
 						>
 							<div class="flex items-center justify-between gap-1 min-w-0">
 								<div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -735,11 +747,12 @@
 								class="h-14 sm:h-16 w-full flex flex-col justify-center gap-1.5 bg-mac-deep border border-mac-platinum-dark p-2 relative"
 							>
 								<div
-									class="flex items-center justify-between text-[11px] font-terminal text-mac-muted"
+									class="flex items-center justify-between gap-2 text-[11px] font-terminal text-mac-muted"
 								>
-									<span class="text-mac-primary font-mono truncate max-w-[130px]">{disk.mount}</span
+									<span class="text-mac-primary font-mono truncate min-w-0" title={disk.mount}
+										>{disk.mount}</span
 									>
-									<span>{disk.usePercent < 85 ? 'NORMAL' : 'CAPACITY WARN'}</span>
+									<span class="shrink-0">{disk.usePercent < 85 ? 'NORMAL' : 'CAPACITY WARN'}</span>
 								</div>
 
 								<div
@@ -767,13 +780,15 @@
 							</div>
 
 							<div
-								class="font-terminal text-xs text-mac-secondary flex items-center justify-between border-t border-mac-platinum-dark pt-1"
+								class="font-terminal text-xs text-mac-secondary flex flex-wrap items-center justify-between gap-x-1.5 gap-y-0.5 border-t border-mac-platinum-dark pt-1"
 							>
-								<span>USED {formatValue(disk.used)}{disk.unit}</span>
+								<span class="whitespace-nowrap">USED {formatValue(disk.used)}{disk.unit}</span>
 								<span class="text-mac-platinum-light">·</span>
-								<span>FREE {formatValue(free)}{disk.unit}</span>
+								<span class="whitespace-nowrap">FREE {formatValue(free)}{disk.unit}</span>
 								<span class="text-mac-platinum-light">·</span>
-								<span class="text-mac-muted">{formatValue(disk.total)}{disk.unit}</span>
+								<span class="text-mac-muted whitespace-nowrap"
+									>{formatValue(disk.total)}{disk.unit}</span
+								>
 							</div>
 						</div>
 					{/each}

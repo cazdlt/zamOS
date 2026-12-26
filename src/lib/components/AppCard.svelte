@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { getIconImageSrc } from '$lib/utils/icon';
+
 	interface App {
 		id?: number;
 		name: string;
@@ -31,9 +33,7 @@
 		return appStatuses[app.url]?.responseTime ?? 0;
 	});
 
-	function isIconUrl(icon: string): boolean {
-		return icon.startsWith('http://') || icon.startsWith('https://') || icon.startsWith('/');
-	}
+	let iconImageSrc = $derived(getIconImageSrc(app.icon));
 
 	function getStatusColor(status: string): string {
 		switch (status) {
@@ -88,11 +88,11 @@
 	<div class="card-mac-inset m-1 sm:m-2 p-3 sm:p-4 min-h-[140px] sm:min-h-[180px] flex flex-col">
 		<!-- Icon Area - NES Style -->
 		<div class="flex-1 flex items-center justify-center mb-2 sm:mb-3">
-			{#if isIconUrl(app.icon)}
+			{#if iconImageSrc}
 				<div
 					class="w-10 h-10 sm:w-14 sm:h-14 border-mac-inset bg-mac-deep flex items-center justify-center p-1 sm:p-2"
 				>
-					<img src={app.icon} alt={app.name} class="w-full h-full object-contain" />
+					<img src={iconImageSrc} alt={app.name} class="w-full h-full object-contain" />
 				</div>
 			{:else}
 				<div class="text-3xl sm:text-5xl animate-pulse-pixel text-nes-cyan">{app.icon}</div>
